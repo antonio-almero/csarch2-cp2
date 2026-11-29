@@ -18,10 +18,10 @@ export function CacheBlocks({
 }) {
 
   return (
-    <div className="flex w-full min-w-0 flex-1 flex-col">
+    <div className="flex flex-none flex-col">
       <div className="flex text-sm font-semibold">
         <span className="w-14 text-center">Block</span>
-        <span className="flex-1 text-center">Data</span>
+        <span className="w-24 text-center">Data</span>
         <span className="w-14 text-center">Age</span>
       </div>
       <div className="overflow-hidden rounded-xl border-2 border-black">
@@ -34,7 +34,7 @@ export function CacheBlocks({
             }`}
           >
             <div className="flex w-14 items-center justify-center text-lg">{b}</div>
-            <div className="flex flex-1 flex-col border-x-2 border-black">
+            <div className="flex w-24 flex-col border-x-2 border-black">
               {Array.from({ length: blockSize }, (_, i) => (
                 <Block key={i} value={data[b]?.words?.[i] ?? ""} />
               ))}

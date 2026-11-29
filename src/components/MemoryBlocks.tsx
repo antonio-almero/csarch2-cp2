@@ -16,10 +16,10 @@ export function MemoryBlocks({
   highlight?: number; // memory block accessed by the current step
 }) {
   return (
-    <div className="flex w-full min-w-0 flex-1 flex-col self-stretch">
+    <div className="flex flex-none flex-col self-stretch">
       <div className="flex pr-8 text-sm font-semibold">
         <span className="w-14 text-center">Block</span>
-        <span className="flex-1 text-center">Data</span>
+        <span className="w-24 text-center">Data</span>
       </div>
       <div className="relative min-h-0 flex-1">
       <div data-mem-scroll className="absolute inset-0 overflow-y-auto pr-8">
@@ -31,7 +31,7 @@ export function MemoryBlocks({
               className={`relative flex border-t-2 border-black first:border-t-0 ${highlight === b ? "bg-blue-200" : ""}`}
             >
               <div className="flex w-14 items-center justify-center text-lg">{b}</div>
-              <div className="flex flex-1 flex-col border-l-2 border-black">
+              <div className="flex w-24 flex-col border-l-2 border-black">
                 {Array.from({ length: blockSize }, (_, i) => (
                   <Block key={i} value={data?.[b]?.[i] ?? hexWord(b * blockSize + i)} />
                 ))}

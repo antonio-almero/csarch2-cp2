@@ -22,6 +22,8 @@ export default function App() {
   const [testType, setTestType] = useState("Sequential") // Sequential, Mid-Repeat, Random, Custom
   const [submitted, setSubmitted] = useState(null) // USE THIS OBJECT WHEN WORKING WITH BACKEND LOGIC: The object containing BlockSize, NumBlocks, ReadPolicy, Replacement, Sequence, TestType
   const [inputsValid, setInputsValid] = useState(true)
+  const [accessTimeValid, setAccessTimeValid] = useState(false) // Submit stays disabled until Access Time has a value
+  const [writeTimeValid, setWriteTimeValid] = useState(false) // Submit stays disabled until Write Time has a value
   const [selectedTrace, setSelectedTrace] = useState("Step-By-Step") //Step-by-Step or Final Snapshot
   const [step, setStep] = useState(0) // how many accesses have been stepped through (Step-By-Step mode)
 
@@ -81,8 +83,8 @@ export default function App() {
             <VariableSlider label="# Cache Blocks" onChange={changed(setNumBlocks)} />
           </div>
           <div className="gap-4 flex flex-col justify-between items-center w-full">
-            <TimeAccessInputs label="Access Time" name={"Access Time"} onChange={changed(setAccessTime)}/>
-            <TimeAccessInputs label="Write Time" name={"Write Time"} onChange={changed(setWriteTime)}/>
+            <TimeAccessInputs label="Access Time" name={"Access Time"} onChange={changed(setAccessTime)} onValidChange={setAccessTimeValid}/>
+            <TimeAccessInputs label="Write Time" name={"Write Time"} onChange={changed(setWriteTime)} onValidChange={setWriteTimeValid}/>
           </div>
           <div className="flex flex-col justify-between items-center gap-2 w-full">
             <h2 className="text-xl font-semibold">Full Associative</h2>
@@ -118,7 +120,7 @@ export default function App() {
                 Final Snapshot
               </label>
             </form>
-            <button type="button" onClick={handleSubmit} disabled={!inputsValid} className="rounded bg-[#000080] px-3 py-2 font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="button" onClick={handleSubmit} disabled={!inputsValid || !accessTimeValid || !writeTimeValid} className="rounded bg-[#000080] px-3 py-2 font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
               Submit Inputs and Trace
             </button>
           </div>
@@ -146,7 +148,7 @@ export default function App() {
                   </div>
                 )}
                 <div className="relative flex w-full flex-1 flex-row items-start gap-12">
-                  <img src="/public/cpu_chip.jpg" width={20} height={20}></img>
+                  <img data-cpu src="/cpu_chip.jpg" alt="CPU" className="h-24 w-24 shrink-0 self-center object-contain" />
                   <CacheBlocks
                     blockSize={submitted.blockSize}
                     numBlocks={submitted.numBlocks}
@@ -155,7 +157,7 @@ export default function App() {
                   />
                   <MemoryBlocks blockSize={submitted.blockSize} highlight={current?.memoryBlock} />
                   {submitted.selectedTrace === "Step-By-Step" && current && (
-                    <AccessArrow key={shownSteps} block={current.memoryBlock} cacheLine={current.cacheBlock} status={current.status} />
+                    <AccessArrow key={shownSteps} block={current.memoryBlock} cacheLine={current.cacheBlock} status={current.status} readPolicy={submitted.readPolicy} />
                   )}
                 </div>
               </div>
