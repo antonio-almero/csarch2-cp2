@@ -7,10 +7,19 @@ export function computeStats(accesses: Access[], blockSize: number, readPolicy: 
   const misses = total - hits;
   const hitRate = total > 0 ? (hits / total) : 0;
   const missRate = total > 0 ? (misses / total) : 0;
-  const totalTime = readPolicy === "NLT" ?
-    hits * blockSize * accessTime + misses * blockSize * (accessTime + writeTime) + misses * accessTime : 0; //replace this with the actual formula
-  const averageTime = readPolicy === "NLT" ?
-    hitRate * accessTime * 2 + missRate * (accessTime + writeTime) * 2 : 0; //replace this with the actual formula
+  // accessTime = cache access time (c), writeTime = main memory access time (m), blockSize = words per block (k)
+  const c = accessTime;
+  const m = writeTime;
+  const k = blockSize;
+  // Miss penalty: NLT checks the cache, loads the whole block into the cache, then reads the word from the cache.
+  //               LT checks the cache, and the word goes straight from memory to the CPU.
+  const missPenalty = readPolicy === "NLT" ? c + k * m + c : c + m;
+  const averageTime = hitRate * c + missRate * missPenalty;
+  // Total time: every hit reads the block's k words from cache, every miss loads k words (memory + cache).
+  // NLT adds one more cache read per miss, because the CPU gets the word from the cache after the block is loaded.
+  const totalTime = readPolicy === "NLT"
+    ? hits * k * c + misses * k * (c + m) + misses * c
+    : hits * k * c + misses * k * (c + m);
 
   return {
     total: total,

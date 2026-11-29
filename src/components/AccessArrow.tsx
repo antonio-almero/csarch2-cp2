@@ -63,7 +63,7 @@ export function AccessArrow({ block, cacheLine, status, readPolicy }: { block: n
       } else if (readPolicy === "LT") {
         // The word goes straight from memory to the CPU, routed around the bottom of the cache table.
         const gapX = (cacheR + memX) / 2;
-        const below = table.bottom - b.top + 24;
+        const below = Math.max(table.bottom, p.bottom) - b.top + 24;
         const cpuMidX = p.left + p.width / 2 - b.left;
         const memToCpu: Segment = {
           d: `M ${memX} ${memY} H ${gapX} V ${below} H ${cpuMidX} V ${p.bottom - b.top}`,
