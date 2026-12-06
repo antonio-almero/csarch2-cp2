@@ -3,7 +3,7 @@
 
 ### Important Links:
 [MCO2 Test Cases](https://docs.google.com/document/d/1HuZBiC8rHQpe0A7WMg3pl--KqXmoQK3xvCPcb6bq138/edit?usp=sharing) | 
-[Short Recording]()
+[Short Recording](https://drive.google.com/file/d/1hTHrDqxvjM6OjZesx6cxVGMFkcZ_jHHa/view?usp=sharing)
 
 <br>
 
