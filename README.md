@@ -39,7 +39,7 @@ All four test configurations used the following input parameters to ensure a con
 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 3, 2, 1, 0, 7, 6, 5, 4, 3, 2, 1, 0,7, 6, 5, 4, 3, 2, 1, 0
 
 
-### Mid-Repeat
+### Random
 All four test configurations used the following input parameters to ensure a consistent comparison.
 | Parameter             | Value      |
 | --------------------- | ---------- |
